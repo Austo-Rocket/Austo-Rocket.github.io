@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" font-family="Helvetica, Arial, sans-serif">
+  <rect width="900" height="310" fill="#fbf7ef"/>
+  <text x="450" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#2b2b2b">Cold-pan chicken thighs: crisp skin without high heat</text>
+  <defs>
+    <g id="pan">
+      <path d="M-100 0 h200 l-14 30 h-172 z" fill="#3a3d42" stroke="#1f2124" stroke-width="3"/>
+      <rect x="98" y="2" width="70" height="9" rx="4" fill="#1f2124"/>
+    </g>
+  </defs>
+  <g transform="translate(140,150)">
+    <use href="#pan"/>
+    <path d="M-55 -2 q0 -34 55 -34 q55 0 55 34 z" fill="#f2c9a5" stroke="#b9805a" stroke-width="2.5"/>
+    <rect x="-55" y="-6" width="110" height="6" fill="#f7e2b0" stroke="#b9805a" stroke-width="1.5"/>
+    <text x="0" y="-48" text-anchor="middle" font-size="13" fill="#555">skin side down</text>
+    <text x="0" y="70" text-anchor="middle" font-size="16" font-weight="700" fill="#2e6da4">1. Start cold</text>
+    <text x="0" y="92" text-anchor="middle" font-size="13" fill="#555">Dry, salted thighs into a cold pan.</text>
+    <text x="0" y="110" text-anchor="middle" font-size="13" fill="#555">Then turn the heat to medium.</text>
+  </g>
+  <g transform="translate(430,150)">
+    <use href="#pan"/>
+    <path d="M-55 -2 q0 -34 55 -34 q55 0 55 34 z" fill="#f2c9a5" stroke="#b9805a" stroke-width="2.5"/>
+    <rect x="-55" y="-6" width="110" height="6" fill="#d9a04a" stroke="#9a6a22" stroke-width="1.5"/>
+    <ellipse cx="0" cy="1" rx="84" ry="4" fill="#f4d35e"/>
+    <path d="M-70 -14 q5 -8 0 -16 M72 -14 q5 -8 0 -16" stroke="#9aa5b1" stroke-width="2.5" fill="none"/>
+    <text x="0" y="-48" text-anchor="middle" font-size="13" fill="#555">fat melts out, skin fries in it</text>
+    <text x="0" y="70" text-anchor="middle" font-size="16" font-weight="700" fill="#b9770e">2. Leave it alone</text>
+    <text x="0" y="92" text-anchor="middle" font-size="13" fill="#555">About 15 minutes, steady sizzle.</text>
+    <text x="0" y="110" text-anchor="middle" font-size="13" fill="#555">No moving, no pressing, no lid.</text>
+  </g>
+  <g transform="translate(720,150)">
+    <use href="#pan"/>
+    <path d="M-55 -2 q0 -30 55 -30 q55 0 55 30 z" fill="#f2c9a5" stroke="#b9805a" stroke-width="2.5"/>
+    <path d="M-55 -30 q55 -14 110 0 v6 q-55 -14 -110 0 z" fill="#b5651d" stroke="#7a3f0e" stroke-width="1.5" transform="translate(0,-2)"/>
+    <path d="M-88 -4 q14 -10 28 -4" stroke="#5d7a3a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <text x="0" y="-52" text-anchor="middle" font-size="13" fill="#555">deep golden skin, now facing up</text>
+    <text x="0" y="70" text-anchor="middle" font-size="16" font-weight="700" fill="#1e8449">3. Flip and finish</text>
+    <text x="0" y="92" text-anchor="middle" font-size="13" fill="#555">Rosemary into the fat. Cook the</text>
+    <text x="0" y="110" text-anchor="middle" font-size="13" fill="#555">second side through, then rest.</text>
+  </g>
+</svg>

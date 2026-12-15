@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" font-family="Helvetica, Arial, sans-serif">
+  <rect width="900" height="320" fill="#fbf7ef"/>
+  <text x="450" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#2b2b2b">Fried egg: set the white, choose the yolk</text>
+  <defs>
+    <path id="white" d="M-70 6 q-14 -40 26 -52 q30 -20 60 -6 q46 8 50 40 q4 34 -40 42 q-60 14 -96 -24 z"/>
+  </defs>
+  <g transform="translate(150,150)">
+    <use href="#white" fill="#ffffff" stroke="#c9c3b5" stroke-width="2"/>
+    <path d="M-40 -14 q20 -14 44 0 q16 14 -2 24 q-24 8 -42 -4 z" fill="#f5f2ea" stroke="#d8d2c4" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <circle cx="0" cy="-4" r="20" fill="#f6b026"/>
+    <text x="0" y="-60" text-anchor="middle" font-size="13" fill="#c0392b">clear, runny white around yolk</text>
+    <text x="0" y="80" text-anchor="middle" font-size="16" font-weight="700" fill="#2e6da4">Not yet</text>
+    <text x="0" y="102" text-anchor="middle" font-size="13" fill="#555">White near the yolk still see-through</text>
+    <text x="0" y="120" text-anchor="middle" font-size="13" fill="#555">and wobbly. Baste it.</text>
+  </g>
+  <g transform="translate(450,150)">
+    <use href="#white" fill="#ffffff" stroke="#c9c3b5" stroke-width="2"/>
+    <circle cx="0" cy="-4" r="20" fill="#f6b026"/>
+    <ellipse cx="-6" cy="-12" rx="6" ry="4" fill="#fde3a7"/>
+    <path d="M58 -44 q14 -22 34 -14" stroke="#5c6670" stroke-width="3" fill="none"/>
+    <ellipse cx="96" cy="-56" rx="22" ry="9" fill="#b9bec4" stroke="#5c6670" stroke-width="2" transform="rotate(-20 96 -56)"/>
+    <path d="M44 -40 q-10 6 -16 16" stroke="#f4d35e" stroke-width="3" fill="none" stroke-dasharray="3 3"/>
+    <text x="0" y="80" text-anchor="middle" font-size="16" font-weight="700" fill="#1e8449">Sunny side up, basted</text>
+    <text x="0" y="102" text-anchor="middle" font-size="13" fill="#555">Spoon hot fat over the white near the yolk.</text>
+    <text x="0" y="120" text-anchor="middle" font-size="13" fill="#555">White fully opaque, yolk still runny.</text>
+  </g>
+  <g transform="translate(750,150)">
+    <use href="#white" fill="#ffffff" stroke="#c9c3b5" stroke-width="2"/>
+    <path d="M-70 6 q-14 -40 26 -52" stroke="#c98a3a" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M46 2 q4 34 -40 42" stroke="#c98a3a" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="0" cy="-4" r="20" fill="#fff6dc" stroke="#e9c46a" stroke-width="3"/>
+    <text x="0" y="-60" text-anchor="middle" font-size="13" fill="#555">flipped for 20 to 30 seconds</text>
+    <text x="0" y="80" text-anchor="middle" font-size="16" font-weight="700" fill="#b9770e">Over easy</text>
+    <text x="0" y="102" text-anchor="middle" font-size="13" fill="#555">Thin film over the yolk, still runny inside.</text>
+    <text x="0" y="120" text-anchor="middle" font-size="13" fill="#555">Less mess in a sandwich.</text>
+  </g>
+  <text x="450" y="300" text-anchor="middle" font-size="13" fill="#555">Medium heat, a spoon of fat, crack into a cup first. Done in about 3 minutes.</text>
+</svg>

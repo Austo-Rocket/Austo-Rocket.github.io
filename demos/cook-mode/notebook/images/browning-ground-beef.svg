@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" font-family="Helvetica, Arial, sans-serif">
+  <rect width="900" height="330" fill="#fbf7ef"/>
+  <text x="450" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#2b2b2b">Ground beef: brown it, don't steam it</text>
+  <defs>
+    <g id="pan2"><path d="M-110 0 h220 l-14 30 h-192 z" fill="#3a3d42" stroke="#1f2124" stroke-width="3"/><rect x="108" y="2" width="64" height="9" rx="4" fill="#1f2124"/></g>
+  </defs>
+  <g transform="translate(150,140)">
+    <use href="#pan2"/>
+    <g fill="#9a8a82" stroke="#7a6a62" stroke-width="1.5">
+      <circle cx="-60" cy="-8" r="9"/><circle cx="-40" cy="-10" r="8"/><circle cx="-20" cy="-7" r="9"/><circle cx="0" cy="-10" r="8"/><circle cx="20" cy="-7" r="9"/><circle cx="40" cy="-10" r="8"/><circle cx="60" cy="-8" r="9"/>
+      <circle cx="-50" cy="-22" r="8"/><circle cx="-28" cy="-24" r="8"/><circle cx="-6" cy="-22" r="8"/><circle cx="16" cy="-24" r="8"/><circle cx="38" cy="-22" r="8"/>
+    </g>
+    <ellipse cx="0" cy="0" rx="96" ry="4" fill="#c9b9a0" opacity="0.8"/>
+    <path d="M-30 -40 q6 -10 0 -20 M0 -42 q6 -10 0 -20 M30 -40 q6 -10 0 -20" stroke="#9aa5b1" stroke-width="2.5" fill="none"/>
+    <text x="0" y="75" text-anchor="middle" font-size="16" font-weight="700" fill="#c0392b">Stirred from the start</text>
+    <text x="0" y="97" text-anchor="middle" font-size="13" fill="#555">Broken up early, piled up, constantly moved.</text>
+    <text x="0" y="115" text-anchor="middle" font-size="13" fill="#555">Juices pool, meat steams, goes grey.</text>
+  </g>
+  <g transform="translate(450,140)">
+    <use href="#pan2"/>
+    <path d="M-90 -2 h180 v-14 q-90 -8 -180 0 z" fill="#9a6a52" stroke="#5e3a24" stroke-width="2"/>
+    <rect x="-90" y="-4" width="180" height="4" fill="#5e3a24"/>
+    <path d="M-60 -24 q6 -8 0 -14 M60 -24 q6 -8 0 -14" stroke="#9aa5b1" stroke-width="2.5" fill="none"/>
+    <text x="0" y="-48" text-anchor="middle" font-size="13" fill="#555">one flat layer, untouched</text>
+    <text x="0" y="75" text-anchor="middle" font-size="16" font-weight="700" fill="#b9770e">1. Press flat, wait</text>
+    <text x="0" y="97" text-anchor="middle" font-size="13" fill="#555">One thin slab, medium-high, 4 to 5 minutes.</text>
+    <text x="0" y="115" text-anchor="middle" font-size="13" fill="#555">A dark crust forms on the bottom.</text>
+  </g>
+  <g transform="translate(750,140)">
+    <use href="#pan2"/>
+    <g stroke="#3b1f10" stroke-width="1.5">
+      <path d="M-70 -4 l10 -14 l14 4 l-4 12 z" fill="#5e3a24"/><path d="M-40 -4 l6 -16 l16 2 l0 14 z" fill="#8a5a3c"/><path d="M-10 -4 l4 -14 l18 0 l2 14 z" fill="#5e3a24"/>
+      <path d="M20 -4 l8 -16 l14 6 l-2 10 z" fill="#8a5a3c"/><path d="M48 -4 l6 -12 l16 2 l2 10 z" fill="#5e3a24"/><path d="M-56 -18 l10 -10 l10 6 l-6 8 z" fill="#8a5a3c"/><path d="M8 -18 l8 -10 l12 4 l-4 8 z" fill="#5e3a24"/>
+    </g>
+    <text x="0" y="75" text-anchor="middle" font-size="16" font-weight="700" fill="#1e8449">2. Then break and toss</text>
+    <text x="0" y="97" text-anchor="middle" font-size="13" fill="#555">Flip, break into chunks, brown 2 more min.</text>
+    <text x="0" y="115" text-anchor="middle" font-size="13" fill="#555">Crisp brown edges, no pink inside.</text>
+  </g>
+  <text x="450" y="300" text-anchor="middle" font-size="13" fill="#555">Lots of liquid in the pan? Let it boil off before expecting browning. Crowded? Cook in two batches.</text>
+</svg>

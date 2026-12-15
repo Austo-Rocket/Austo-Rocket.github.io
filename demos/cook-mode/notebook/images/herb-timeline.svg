@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="Helvetica, Arial, sans-serif">
+  <rect width="900" height="300" fill="#fbf7ef"/>
+  <text x="450" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#2b2b2b">When herbs go in</text>
+  <line x1="70" y1="150" x2="830" y2="150" stroke="#2b2b2b" stroke-width="3"/>
+  <path d="M830 150 l-12 -7 v14 z" fill="#2b2b2b"/>
+  <g font-size="13" fill="#555" text-anchor="middle">
+    <line x1="90" y1="142" x2="90" y2="158" stroke="#2b2b2b" stroke-width="3"/><text x="90" y="178">start of cooking</text>
+    <line x1="450" y1="142" x2="450" y2="158" stroke="#2b2b2b" stroke-width="3"/><text x="450" y="178">simmering</text>
+    <line x1="700" y1="142" x2="700" y2="158" stroke="#2b2b2b" stroke-width="3"/><text x="700" y="178">heat off</text>
+    <text x="800" y="178">plate</text>
+  </g>
+  <rect x="90" y="62" width="400" height="62" rx="10" fill="#5d7a3a"/>
+  <text x="290" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Hardy / woody + all dried herbs</text>
+  <text x="290" y="110" text-anchor="middle" font-size="13" fill="#eef3e4">rosemary, thyme, sage, bay, oregano</text>
+  <rect x="640" y="62" width="200" height="62" rx="10" fill="#8bbf4d"/>
+  <text x="740" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3310">Tender / leafy</text>
+  <text x="740" y="110" text-anchor="middle" font-size="13" fill="#1f3310">basil, parsley, cilantro, chives</text>
+  <text x="290" y="222" text-anchor="middle" font-size="14" fill="#2b2b2b">Need time and fat to release flavor.</text>
+  <text x="290" y="242" text-anchor="middle" font-size="14" fill="#2b2b2b">Whole sprigs in, stems out before serving.</text>
+  <text x="740" y="222" text-anchor="middle" font-size="14" fill="#2b2b2b">Heat kills flavor and color.</text>
+  <text x="740" y="242" text-anchor="middle" font-size="14" fill="#2b2b2b">Stir in off the heat or scatter on top.</text>
+  <text x="450" y="280" text-anchor="middle" font-size="13" fill="#555">Swap rule: 1 tablespoon fresh = about 1 teaspoon dried</text>
+</svg>

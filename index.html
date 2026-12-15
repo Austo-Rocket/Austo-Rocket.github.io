@@ -90,6 +90,12 @@ figcaption{font-size:13px;color:var(--muted);margin-top:10px}
 
 .more{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .more .card h4{font:400 22px/1.2 var(--serif);margin:0 0 8px}
+.demo{display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.demo:hover{border-color:var(--accent);transform:translateY(-2px);color:inherit}
+.demo img{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line);margin-bottom:16px;background:#fff}
+.demo p + p{margin-top:10px}
+.more .demo .try-ex{font-size:14px;margin-top:10px}
+.demo .try{margin-top:auto;padding-top:14px;font-weight:600;font-size:15px;color:var(--accent)}
 .more .card p{margin:0;font-size:15px;color:var(--muted)}
 .photo{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:center;margin-top:16px}
 .photo img{border-radius:12px;border:1px solid var(--line);width:100%;height:auto;display:block}
@@ -287,9 +293,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 <section class="proj" id="more">
   <div class="num">06 &mdash; SMALLER BUILDS</div>
   <h2>More things I've made</h2>
+  <p class="summary" style="margin-top:10px">Both of these run in your browser. Tap through them.</p>
   <div class="more" style="margin-top:22px">
-    <div class="card"><h4>Farewise</h4><p>A Chicago ride-fare prototype. I built the fare model from the City of Chicago's public trip data (3,587 area pairs), so you type two addresses and get an estimate.</p></div>
-    <div class="card"><h4>Cook Mode</h4><p>A cooking coach. Each recipe step links to an illustrated technique guide, mistakes I log come back as reminders at the same step in later recipes, and a Python script builds a phone page with timers.</p></div>
+    <a class="card demo" href="demos/hopwise/">
+      <img src="img/demo-hopwise.jpg" width="627" height="914" alt="Hopwise result screen: Wrigley Field to O'Hare, Uber and Lyft estimated at $48 to $57 from thousands of real City trips" loading="lazy">
+      <h4>Hopwise</h4>
+      <p>A Chicago ride-fare estimator. I built the fare model in Python from the City of Chicago's public trip data (3,587 area pairs in the full model). Type a pickup and drop-off, get a price range from real trips at that time of week, then tap to open Uber or Lyft with the trip filled in.</p>
+      <p class="try-ex"><b>Try:</b> Wrigley Field &rarr; tap &#9992;&#65039; ORD &rarr; Compare rides</p>
+      <span class="try">Try the live demo &rarr;</span>
+    </a>
+    <a class="card demo" href="demos/cook-mode/">
+      <img src="img/demo-cook-mode.jpg" width="1093" height="830" alt="Cook Mode recipe step: Chicken into a cold pan, with what you should hear and a box for skinless thighs" loading="lazy">
+      <h4>Cook Mode</h4>
+      <p>A cooking coach built with Claude Code. Every step says what you should see or hear and links to an illustrated technique guide. Mistakes I log come back as reminders at the same step in later recipes. A Python script builds the phone page with timers.</p>
+      <p class="try-ex"><b>Try:</b> open the rosemary chicken, tap a step's timer, then follow a &#128216; skill link</p>
+      <span class="try">Try the live demo &rarr;</span>
+    </a>
   </div>
   <div class="photo">
     <img src="img/chicagohenge.jpg" width="1200" height="1600" alt="Chicagohenge: the sun setting directly down a downtown Chicago street between skyscrapers" loading="lazy">

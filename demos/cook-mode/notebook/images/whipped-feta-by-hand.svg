@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="Helvetica, Arial, sans-serif">
+  <rect width="900" height="300" fill="#fbf7ef"/>
+  <text x="450" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#2b2b2b">Whipped feta by hand: paste first, then loosen</text>
+  <defs><path id="bowl" d="M-90 0 h180 q-6 62 -90 62 q-84 0 -90 -62 z" fill="#dfe6ec" stroke="#5c6670" stroke-width="3"/></defs>
+  <g transform="translate(150,120)">
+    <use href="#bowl"/>
+    <g fill="#fffdf7" stroke="#b8ad95" stroke-width="1.5"><rect x="-40" y="18" width="20" height="16" rx="3"/><rect x="-12" y="26" width="22" height="16" rx="3"/><rect x="16" y="16" width="20" height="16" rx="3"/><rect x="-28" y="38" width="18" height="12" rx="3"/><rect x="14" y="38" width="18" height="12" rx="3"/></g>
+    <text x="0" y="100" text-anchor="middle" font-size="16" font-weight="700" fill="#2e6da4">1. Feta alone</text>
+    <text x="0" y="122" text-anchor="middle" font-size="13" fill="#555">Room temperature, crumbled.</text>
+    <text x="0" y="140" text-anchor="middle" font-size="13" fill="#555">No yogurt yet.</text>
+  </g>
+  <g transform="translate(450,120)">
+    <use href="#bowl"/>
+    <path d="M-62 14 q62 30 124 0 q-10 40 -62 40 q-52 0 -62 -40 z" fill="#fffdf7" stroke="#b8ad95" stroke-width="1.5"/>
+    <path d="M40 -50 l-34 60 M34 -53 l-34 60 M46 -47 l-34 60" stroke="#5c6670" stroke-width="3" stroke-linecap="round"/>
+    <text x="0" y="100" text-anchor="middle" font-size="16" font-weight="700" fill="#b9770e">2. Mash to a paste</text>
+    <text x="0" y="122" text-anchor="middle" font-size="13" fill="#555">Smear it against the bowl with</text>
+    <text x="0" y="140" text-anchor="middle" font-size="13" fill="#555">the back of a fork. 1 to 2 minutes.</text>
+  </g>
+  <g transform="translate(750,120)">
+    <use href="#bowl"/>
+    <path d="M-84 6 q84 -14 168 0 q-10 54 -84 54 q-74 0 -84 -54 z" fill="#fffdf7" stroke="#b8ad95" stroke-width="1.5"/>
+    <path d="M-30 14 q14 -10 28 0 q14 10 28 0" stroke="#b8ad95" stroke-width="2.5" fill="none"/>
+    <text x="0" y="100" text-anchor="middle" font-size="16" font-weight="700" fill="#1e8449">3. Yogurt, a spoon at a time</text>
+    <text x="0" y="122" text-anchor="middle" font-size="13" fill="#555">Beat each spoonful in fully before</text>
+    <text x="0" y="140" text-anchor="middle" font-size="13" fill="#555">the next. Finish with oil.</text>
+  </g>
+</svg>
