@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Austin Clark: AI builds</title>
+<meta name="description" content="Agents I built with Claude Code and the Anthropic API: a short-form video pipeline, a nightly e-commerce marketing agent, a Raspberry Pi voice assistant and a fleet of scheduled agents.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' text-anchor='middle' fill='%23f4efe6'%3EAC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f4ee; --surface:#fffdf8; --ink:#16130f; --muted:#655d52; --line:#e2dbcf;
+  --accent:#d2461f; --accent-soft:#f6e3d9; --bar:#2b2620; --bar-dim:#c9c0b2;
+  --serif:'Newsreader',Georgia,serif; --sans:'Inter',system-ui,-apple-system,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#14120f; --surface:#1c1915; --ink:#f1ece3; --muted:#a59b8c; --line:#332e27;
+    --accent:#ff7a4d; --accent-soft:#3a2318; --bar:#f1ece3; --bar-dim:#4a4339; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+a:hover{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:20px;align-items:center;height:52px;overflow-x:auto;white-space:nowrap;font-size:14px}
+nav .me{font-family:var(--serif);font-weight:600;font-size:18px;margin-right:auto;text-decoration:none}
+nav a{text-decoration:none;color:var(--muted)} nav a:hover{color:var(--ink)}
+
+header{padding:88px 0 40px}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font:400 clamp(40px,7vw,72px)/1.02 var(--serif);letter-spacing:-.02em;margin:18px 0 22px;max-width:14ch}
+.lede{font-size:19px;color:var(--muted);max-width:60ch;margin:0}
+.lede strong{color:var(--ink);font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-size:14px;font-weight:500}
+.btn.solid{background:var(--ink);color:var(--bg)} .btn.solid:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:48px 0 0}
+.stat{padding:22px 18px 22px 0}
+.stat + .stat{padding-left:18px;border-left:1px solid var(--line)}
+.stat b{display:block;font:400 40px/1 var(--serif);letter-spacing:-.02em}
+.stat span{display:block;margin-top:8px;font-size:13px;color:var(--muted);line-height:1.4}
+
+section.proj{padding:88px 0 0}
+.num{font:500 12px/1 var(--mono);color:var(--muted);letter-spacing:.08em}
+h2{font:400 clamp(30px,4.6vw,44px)/1.1 var(--serif);letter-spacing:-.015em;margin:12px 0 6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 22px}
+.tags span{font:400 12px/1 var(--mono);padding:6px 9px;border:1px solid var(--line);border-radius:6px;color:var(--muted)}
+.summary{font-size:18px;max-width:64ch;margin:0 0 30px}
+.cols{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+h3{font:600 13px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+ol.flow{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.flow li{counter-increment:s;position:relative;padding:0 0 16px 40px}
+ol.flow li:last-child{padding-bottom:0}
+ol.flow li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:600 13px/26px var(--mono);text-align:center}
+ol.flow li:not(:last-child)::after{content:"";position:absolute;left:12.5px;top:30px;bottom:4px;width:1px;background:var(--line)}
+ol.flow b{font-weight:600}
+ul.plain{margin:0;padding-left:18px} ul.plain li{margin:0 0 8px}
+.note{font-size:14px;color:var(--muted);margin:12px 0 0}
+
+/* bar charts */
+.chart{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:92px 1fr 54px;gap:10px;align-items:center;font-size:14px}
+.row .lab{color:var(--muted)}
+.row .track{height:22px;background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:4px;overflow:hidden}
+.row .fill{height:100%;background:var(--bar-dim);border-radius:4px}
+.row.hi .fill{background:var(--accent)}
+.row .val{font:500 14px var(--mono);text-align:right}
+.big-claim{font:400 26px/1.25 var(--serif);margin:0 0 18px}
+.big-claim em{color:var(--accent);font-style:normal}
+
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.shot{margin:0 0 28px}
+
+.guard{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.guard div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px}
+.guard b{display:block;font:600 15px var(--sans);margin-bottom:4px}
+
+.voice{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:0 0 28px}
+.voice .step{flex:1 1 150px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.voice .step small{display:block;font:500 11px var(--mono);color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.voice .arrow{align-self:center;color:var(--muted);font-family:var(--mono)}
+
+.more{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.more .card h4{font:400 22px/1.2 var(--serif);margin:0 0 8px}
+.more .card p{margin:0;font-size:15px;color:var(--muted)}
+.photo{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:center;margin-top:16px}
+.photo img{border-radius:12px;border:1px solid var(--line);width:100%;height:auto;display:block}
+
+footer{margin:100px 0 0;padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+
+@media (max-width:760px){
+  header{padding:56px 0 28px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-left:0;padding-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .cols,.more,.photo{grid-template-columns:1fr}
+  .guard{grid-template-columns:1fr 1fr}
+  section.proj{padding-top:64px}
+  .voice .arrow{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="me" href="#top">Austin Clark</a>
+  <a href="#replay-room">Replay Room</a>
+  <a href="#brainchild">Agent office</a>
+  <a href="#pip">Pip</a>
+  <a href="#gaudi">Gaudi</a>
+  <a href="#job-agent">Job agent</a>
+  <a href="#more">More</a>
+</div></nav>
+
+<main class="wrap" id="top">
+<header>
+  <div class="eyebrow">Chicago &middot; AI builds</div>
+  <h1>I build agents that do real work.</h1>
+  <p class="lede">I'm a Chicago-based technologist who turns manual, repetitive work into tools people use. On my own time I build agents with <strong>Claude Code</strong> and the <strong>Anthropic API</strong>. A few of them turned into marketing systems that post content, write copy and check their own results.</p>
+  <div class="links">
+    <a class="btn solid" href="https://linkedin.com/in/austin-clark2024">LinkedIn</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>93.7K</b><span>views on 154 posts from my short-form video pipeline, 98% on TikTok</span></div>
+    <div class="stat"><b>2.2&times;</b><span>median TikTok views for clips my scorer rated 6&ndash;7 vs. 1&ndash;5</span></div>
+    <div class="stat"><b>150+</b><span>unattended runs from 9 scheduled agents</span></div>
+    <div class="stat"><b>40 days</b><span>job-search pipeline running every morning, 1,200+ postings deduped</span></div>
+  </div>
+</header>
+
+<!-- 01 Replay Room -->
+<section class="proj" id="replay-room">
+  <div class="num">01 &mdash; SHORT-FORM VIDEO PIPELINE</div>
+  <h2>Replay Room</h2>
+  <div class="tags"><span>Python</span><span>Claude API (Haiku + Sonnet)</span><span>yt-dlp</span><span>ffmpeg</span><span>Pillow</span><span>PostPeer API</span><span>Nov 2026 &ndash; now</span></div>
+  <p class="summary">A pipeline that finds the moments viewers rewatch most, turns them into captioned vertical clips, has Claude write the hook and caption, scores each clip, and posts the best ones to TikTok and Instagram. An analyst agent reads the numbers every day and rewrites the playbook.</p>
+  <div class="cols">
+    <div class="card">
+      <h3>How it works</h3>
+      <ol class="flow">
+        <li><b>Find the peaks.</b> Reads YouTube's "most replayed" heatmap and cuts about 40 seconds around each peak.</li>
+        <li><b>Make it vertical.</b> 9:16 with a blurred background and bold word-timed subtitles. Text is drawn with Pillow because the slim ffmpeg build had no text filters.</li>
+        <li><b>Write the words.</b> Claude Haiku writes a hook headline, a context line and the post caption, following the current playbook.</li>
+        <li><b>Score before posting.</b> Each clip gets a 1&ndash;10 score. Only clips above the threshold get posted automatically.</li>
+        <li><b>Learn from the results.</b> A daily Sonnet analyst agent pulls every post's views and likes, then rewrites the caption rules and clip-type weights and keeps one A/B test running.</li>
+      </ol>
+    </div>
+    <div>
+      <div class="card">
+        <h3>Is the scorer right?</h3>
+        <p class="big-claim">On TikTok, clips it rated 6&ndash;7 got <em>2.2&times; the median views</em> of clips rated 1&ndash;5.</p>
+        <div class="chart" role="img" aria-label="Median TikTok views per post: score 6 to 7, 343 views across 83 posts; score 1 to 5, 155 views across 21 posts">
+          <div class="row hi"><span class="lab">Score 6&ndash;7</span><span class="track"><span class="fill" style="width:100%;display:block"></span></span><span class="val">343</span></div>
+          <div class="row"><span class="lab">Score 1&ndash;5</span><span class="track"><span class="fill" style="width:45.2%;display:block"></span></span><span class="val">155</span></div>
+        </div>
+        <p class="note">Median TikTok views per post, 83 vs. 21 posts. Instagram is left out on purpose: TikTok far outperforms it (91,876 views on 119 posts vs. 1,848 on 35), so mixing the two would make the scorer look better than it is. If the gap closes, the scorer gets rewritten, so the auto-post threshold has to keep earning its place.</p>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>What the analyst learned</h3>
+        <div class="chart" role="img" aria-label="Average views by clip type">
+          <div class="row hi"><span class="lab">Action sports</span><span class="track"><span class="fill" style="width:100%;display:block"></span></span><span class="val">602</span></div>
+          <div class="row"><span class="lab">Comedy</span><span class="track"><span class="fill" style="width:82%;display:block"></span></span><span class="val">495</span></div>
+          <div class="row"><span class="lab">Streamers</span><span class="track"><span class="fill" style="width:39%;display:block"></span></span><span class="val">233</span></div>
+          <div class="row"><span class="lab">Anime</span><span class="track"><span class="fill" style="width:28%;display:block"></span></span><span class="val">166</span></div>
+        </div>
+        <p class="note">Average views by clip type. The playbook now gives the top two types three times the posting weight of most others. TikTok like rate is 5.2% across 119 posts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 Brainchild -->
+<section class="proj" id="brainchild">
+  <div class="num">02 &mdash; PERSONAL AGENT SYSTEM</div>
+  <h2>Brainchild and the agent office</h2>
+  <div class="tags"><span>Claude Code routines</span><span>Gmail + Spotify connectors</span><span>Git-based memory</span><span>HTML/CSS/JS</span><span>Nov 2026 &ndash; now</span></div>
+  <p class="summary">Nine scheduled cloud agents that run my mornings, my side projects and my job search. They share one memory, a Git repo they read from and commit back to, so each run picks up where the last one stopped. To see what they're all doing at a glance, I built a pixel-art office where every agent sits at a desk.</p>
+  <figure class="shot">
+    <img src="img/agent-office.png" width="1280" height="800" alt="Pixel-art office with rooms for each agent: Chief of Staff, Tinker, the Replay Room edit bay, Pip at the front desk, the job center, a newsroom and a shop, each with a speech bubble showing its last run">
+    <figcaption>The agent office. Every desk shows that agent's last run and next run, and the rooms group agents by job. It reads a JSON status file that the agents update.</figcaption>
+  </figure>
+  <div class="cols">
+    <div class="card">
+      <h3>The crew</h3>
+      <ul class="plain">
+        <li><b>Chief of Staff</b>: daily health check and morning brief (32 runs)</li>
+        <li><b>Morning</b>: ticks off done items and refreshes the wall dashboard (40 runs)</li>
+        <li><b>Tinker</b>: proposes one fix and one bigger idea a day (33 runs)</li>
+        <li><b>Gaudi</b>: nightly shop marketing (25 runs)</li>
+        <li><b>Weekly packs and scouts</b>: Monday, Thursday and Sunday emails, a clip scout and a music scout</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Design choices</h3>
+      <ul class="plain">
+        <li>Memory lives in Git, so every change an agent makes is versioned and easy to review or roll back.</li>
+        <li>Prompts and skills are files in the repo, so they get edited and reviewed like code.</li>
+        <li>Agents report back by email or phone push. Only Replay Room's poster publishes on its own, and only clips above the score threshold. None of them can spend money.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 03 Pip -->
+<section class="proj" id="pip">
+  <div class="num">03 &mdash; RASPBERRY PI VOICE ASSISTANT</div>
+  <h2>&ldquo;Hey Pip&rdquo;</h2>
+  <div class="tags"><span>Raspberry Pi 3B</span><span>Python</span><span>Vosk</span><span>Anthropic API</span><span>Prompt caching</span><span>Linux</span></div>
+  <p class="summary">A Raspberry Pi on my wall that runs a dashboard and answers out loud. The wake word and speech recognition run offline on the Pi. The question goes to Claude Haiku through the Anthropic API with a persona and cached context, so answers are quick and cheap.</p>
+  <div class="voice">
+    <div class="step"><small>Listen</small>Offline wake word with Vosk: &ldquo;Hey Pip&rdquo;</div>
+    <div class="arrow">&rarr;</div>
+    <div class="step"><small>Transcribe</small>Speech becomes text on the Pi</div>
+    <div class="arrow">&rarr;</div>
+    <div class="step"><small>Think</small>Claude Haiku via the Anthropic API, with persona and cached context</div>
+    <div class="arrow">&rarr;</div>
+    <div class="step"><small>Answer</small>Spoken aloud in the room</div>
+  </div>
+  <div class="cols">
+    <div class="card">
+      <h3>Also on the Pi</h3>
+      <ul class="plain">
+        <li>A kiosk-mode wall dashboard with a live CTA train board and the agents' latest notes</li>
+        <li>Pi-hole network-wide ad blocking and remote access over Tailscale</li>
+        <li>A home lab with Jellyfin for media and Immich for photos</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What I learned</h3>
+      <ul class="plain">
+        <li>A Pi 3B has 1 GB of RAM, so the voice model, browser and services all needed tuning (swap and a night mode) to run together.</li>
+        <li>Keeping the persona and context fixed and cached cut the cost and delay of every question.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 04 Gaudi -->
+<section class="proj" id="gaudi">
+  <div class="num">04 &mdash; E-COMMERCE MARKETING AGENT</div>
+  <h2>Gaudi</h2>
+  <div class="tags"><span>Claude Code (headless)</span><span>Printify API</span><span>SEO research</span><span>25+ nightly runs</span></div>
+  <p class="summary">A nightly agent for my <a href="https://www.etsy.com/listing/4616185867">Etsy photo-print shop</a>. It reads the shop through the Printify API, researches search terms and seasonal timing, and drafts listing titles, tags and descriptions for me to review in the morning.</p>
+  <h3>Guardrails: it can help, but it can't break anything</h3>
+  <div class="guard">
+    <div><b>No shell</b>It runs without a command line.</div>
+    <div><b>No token</b>It has no write credentials for the store.</div>
+    <div><b>Can't publish</b>It writes drafts. I decide what goes live.</div>
+    <div><b>Can't spend</b>No ads, no orders, no payments.</div>
+  </div>
+  <p class="note">An agent that touches a live store should have only the access its job needs. Gaudi gets read access and a place to write drafts, nothing else.</p>
+</section>
+
+<!-- 05 Job agent -->
+<section class="proj" id="job-agent">
+  <div class="num">05 &mdash; MULTI-AGENT WORKFLOW</div>
+  <h2>Job-search agent</h2>
+  <div class="tags"><span>Claude Code</span><span>Subagents</span><span>Skills</span><span>Python</span><span>40 days unattended</span></div>
+  <p class="summary">I customized an open-source Claude Code framework into a pipeline that runs every morning: it finds new postings, removes duplicates, scores them against a rubric I redesigned, and drafts a tailored resume and cover letter for the best fit. A reviewer agent then removes any claim my experience doesn't support.</p>
+  <div class="cols">
+    <div class="card">
+      <h3>How it works</h3>
+      <ol class="flow">
+        <li><b>Scrape and dedupe.</b> 1,200+ postings tracked so far, each one scored once.</li>
+        <li><b>Score in parallel.</b> Subagents grade batches against the rubric: pay floor, location, role type and fit.</li>
+        <li><b>Draft.</b> The top match gets a tailored resume and cover letter, compiled to PDF and checked for what applicant tracking systems can read.</li>
+        <li><b>Review.</b> A second agent plays hiring manager and flags anything unsupported.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Human in the loop</h3>
+      <p style="margin:0">The agent never submits anything. It drafts and notifies me, and I review, edit and press Submit myself. I redesigned the scoring rubric myself so it reflects what I actually want, not just keyword matches.</p>
+    </div>
+  </div>
+</section>
+
+<!-- More -->
+<section class="proj" id="more">
+  <div class="num">06 &mdash; SMALLER BUILDS</div>
+  <h2>More things I've made</h2>
+  <div class="more" style="margin-top:22px">
+    <div class="card"><h4>Farewise</h4><p>A Chicago ride-fare prototype. I built the fare model from the City of Chicago's public trip data (3,587 area pairs), so you type two addresses and get an estimate.</p></div>
+    <div class="card"><h4>Cook Mode</h4><p>A cooking coach. Each recipe step links to an illustrated technique guide, mistakes I log come back as reminders at the same step in later recipes, and a Python script builds a phone page with timers.</p></div>
+  </div>
+  <div class="photo">
+    <img src="img/chicagohenge.jpg" width="1200" height="1600" alt="Chicagohenge: the sun setting directly down a downtown Chicago street between skyscrapers" loading="lazy">
+    <div>
+      <h3>Photography</h3>
+      <p class="big-claim" style="margin-bottom:10px">I shoot Chicago, and some of it is for sale.</p>
+      <p style="margin:0;color:var(--muted)">Chicagohenge, the two days a year the sunset lines up with the street grid. It's listed as a print in <a href="https://www.etsy.com/listing/4616185867">my Etsy shop</a>, the same shop Gaudi markets.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>Austin Clark &middot; Chicago &middot; Built with Claude Code</span>
+  <span>The code runs against my own accounts, so the repos are private. I'm happy to walk through any of it live.</span>
+</div></footer>
+</body>
+</html>
